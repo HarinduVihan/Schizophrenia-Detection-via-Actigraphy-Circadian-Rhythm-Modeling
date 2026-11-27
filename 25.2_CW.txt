@@ -1,0 +1,202 @@
+National Institute of Business Management   
+School of Computing and Engineering 
+Course work | Assessment Announcement Sheet  
+ 
+ 
+ 
+Course Name BSc (Hons) Computing 
+Module Name Data Science 
+Batch 25.2 
+Learning Outcomes Covered 
+(Mention according to the 
+Module Descriptor) 
+Implement real-world data science applications with the aid of the data science project 
+lifecycle.  
+Evaluate data science methods and software tools and apply them to analyse datasets.  
+Communicate effectively using data, visualisation, and narrative. 
+Assessment | CW No 01 
+ 
+ 
+Assessment Mode  
+ 
+ 
+Individual | Group  
+ 
+ 
+Group (if it is group mode only) 
+Group Size Grouping Criteria 
+ 
+      - 
+ 
+ - 
+ 
+Assessment Type Practical Test | Report | Software | Presentation | VIV A | MCQ 
+CW1 - a written report (2500 words) on the application of the data science 
+lifecycle to a Big Data project. The report will focus on the selection and 
+application of appropriate data science tools and methods for use with Big Data. 
+(Source: Module Descriptor – Data Science) 
+Hand in Date   | Time 01/08/2026 – 12.00 Noon 
+Hand out Date | Time 16/08/2026 – 11.59 PM 
+Submission Details (Format 
+and Location) 
+The report (MS Word format) should be submitted to the submission link 
+provided in the NIBM LMS course page. 
+Plagiarism Criteria  According to the guidelines set by NIBM, the plagiarism score must be 20% or 
+below.  
+ 
+For this CW, if the plagiarism score is between 21% and 50% (inclusive), 10 
+marks will be deducted. If the plagiarism score exceeds 50%, 20 marks will be 
+deducted. 
+ 
+Refer to the AI Usage Policy for regulations and marking criteria related to AI 
+detector scores. 
+Assessment | CW Description 
+ 
+CW: A written report (2500 words) on the application of the data science lifecycle to a Big Data project. The 
+report will focus on the selection and application of appropriate data science tools and methods for use with 
+Big Data. (Source: Module Descriptor – Data Science) 
+ 
+This coursework requires students to produce a 2500-word (±10%, excluding abstract, table of contents, 
+graphs, and references) written report applying the Data Science Lifecycle to a Big Data project. 
+ 
+Dataset Selection: Students are required to select a real-world dataset for this coursework. The dataset must 
+contain at least 10,000 records and belong to the sports and health domains. The selected dataset must also 
+reflect real-world complexity, including aspects such as missing values, a mix of categorical and numerical 
+features, and/or imbalanced class distributions. Finally, the dataset must be publicly accessible and citable. The 
+students are encouraged to discuss the suitability of the datasets with the lecturer. 
+
+---PAGE---
+
+ 
+Task 1 –  Problem Identification, Stakeholder Analysis, and Dataset Justification (15 Marks): 
+• Define the business or societal problem clearly, explaining the real-world context, background, and 
+why the problem is important to address. 
+ 
+• Justify the dataset selection, explaining how the chosen dataset reflects real-world complexity, and is 
+appropriate for solving the identified problem. 
+ 
+• Identify the key stakeholders involved (e.g., customers, public sector organizations, or communities) 
+and describe how each stakeholder is impacted by the problem and potential solution. 
+ 
+• Convert the business or societal problem into a well-defined data science problem, such as 
+classification, regression, clustering, with a clear problem statement. 
+ 
+• Define measurable success criteria (KPIs) that can quantitatively evaluate the effectiveness of the 
+proposed solution (e.g., accuracy, F1-score, RMSE, revenue increase %, etc.). 
+ 
+Task 2 -  Data Engineering & Preprocessing  (20 Marks): 
+ 
+Students must clearly describe and critically explain the data engineering and preprocessing pipeline used in 
+their solution. The discussion should include the following components: 
+ 
+• Tools and Technologies Used - Justify the selection of tools such as Python-based libraries (e.g., 
+pandas), Apache Spark or other data processing platforms. Explain why these tools are appropriate for 
+handling the dataset’s scale and complexity. 
+ 
+• Data Cleaning Strategy - Explain how data quality issues were handled, including: 
+o Handling of missing values 
+o Identification and removal of duplicates 
+o Detection and handling of outliers 
+o Encoding of categorical variables 
+ 
+• Feature Engineering - Describe the creation of new features, aggregation strategies or transformation 
+techniques used to improve analytical performance. 
+ 
+Task 3 - Exploratory Data Analysis & Visualisation (20 Marks): 
+ 
+Students must conduct an exploratory data analysis with visualisation to discover patterns, relationships, 
+outliers, and trends that are useful for decision-making. 
+ 
+• Identification of Key Patterns - Highlight significant trends, distributions, seasonal behaviors (if any) 
+within the data. 
+ 
+• Detection of Outliers - Identify unusual observations, extreme values, or unexpected behaviors and 
+explain their potential causes or implications. 
+ 
+• Correlation and Relationships - Examine relationships between features using appropriate statistical 
+and/or visual techniques.  
+ 
+ 
+
+---PAGE---
+
+• Data Imbalance or Bias Discussion - Identify class imbalance or bias-related issues (if any) and 
+discuss their potential impact. 
+ 
+• Interpretation of Findings - Explain what the findings mean for stakeholders and decision-making. 
+ 
+In this task, the students should provide a minimum of five (5) different data visualizations. 
+ 
+Task 4:  Modelling & Evaluation (15 Marks): 
+ 
+Students must employ and evaluate existing machine learning models for their selected dataset. The task 
+should include the following components: 
+ 
+• Model Selection and Justification – Choose at least two (2) appropriate machine learning (ML) 
+models and provide a rationale for the selection based on the dataset characteristics and the defined 
+problem. 
+ 
+• Data Splitting Strategy - Describe how the dataset is divided into subsets. 
+ 
+• Model Training - Train the selected ML models using the preprocessed dataset. Mention key 
+parameters, hyperparameter tuning strategies, and any preprocessing applied during training. 
+ 
+• Evaluation Metrics - Select and justify appropriate metrics to evaluate model performance. Explain 
+why these metrics are suitable for the evaluation. 
+ 
+• Model Comparison - Compare the performance of ML models and explain which model performs best 
+and why, considering trade-offs between metrics. 
+ 
+ 
+Task 5 - Recommendation Strategies & Future Decision-Making (10 marks) 
+ 
+Students must discuss strategies that recommend (i.e., suggest) optimal actions/strategies based on insights 
+from the dataset and modelling. The task should include the following components: 
+ 
+• Recommendation Strategies - Propose actionable recommendations tailored to the problem.  
+ 
+• Evaluation of Recommendations: Critically assess the effectiveness, feasibility, and impact of the 
+recommended actions. Discuss risks, trade-offs, and potential limitations. 
+ 
+Report Structure (as a guideline): 
+ 
+• Title Page - Project title, Student name(s), ID(s), Course name and code 
+• Table of Contents and Lists of Figures/Tables 
+• Chapter – Task 1 
+• Chapter – Task 2 
+• Chapter – Task 3 
+• Chapter – Task 4 
+• Chapter – Task 5 
+• References 
+ 
+Note:  Follow Harvard Referencing Style and include all sources cited in text, figures, or tables. 
+
+---PAGE---
+
+ 
+20 marks are allocated for the overall quality of the report, including proper formatting, correct referencing 
+style, clear academic writing, etc. 
+ 
+Artificial Intelligence (AI) Usage Policy: 
+ 
+This policy defines the permitted and prohibited use of Generative AI tools (e.g., ChatGPT, Claude, Gemini, 
+etc.) for this coursework. 
+ 
+Students may use AI tools for the following purposes: 
+• Searching for datasets. 
+• Understanding technical concepts (for learning purposes only). 
+• Code generation or debugging. 
+Restrictions 
+• All intellectual analysis and interpretation must be the student’s own work. 
+• AI-generated outputs must not be copied directly into the report. 
+• Students are responsible for verifying the correctness of code generated by AI tools independently. 
+ 
+Penalty for AI-Generated Content: 
+ 
+If a report is flagged for AI-generated content by the tool (the one used by NIBM), marks will be deducted as 
+follows: 
+• AI detector score > 0 and ≤ 20: Deduct 10% marks from the final mark. 
+• AI detector score 21–50: Deduct 20% marks from the final mark. 
+• AI detector score > 50: Deduct 30% marks from the final mark. 
+ 
+END. 

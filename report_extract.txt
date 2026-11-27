@@ -1,0 +1,272 @@
+---[0]---
+Task 1
+---[1]---
+1.1 Problem Identification
+---[2]---
+Identifying an illness is the most vital part before treatments. Unlike physical illnesses, mental illnesses can be difficult to identify. The later it becomes, the sever it can be. Schizophrenia is a mental health condition where a person’s mind act separately from reality. The patient may experience delusions and hallucinations, making the day-to-day life very challenging. And the worst thing is the people with Schizophrenia often can’t realize they have a mental condition that needs medical attention. Schizophrenia - Symptoms and causes - Mayo Clinic
+---[3]---
+This chronic mental disorder can be seen among 1 in 233 people (0.29%) worldwide. Schizophrenia Currently diagnosis is relying on very time-consuming methods like interviews and symptom-rating scales which require specialists and cause treatment delay. Since the condition frequently coexists with behavioural like disrupted sleep and circadian rhythms. with properly gathered data may use to identify the symptoms earlier and efficiently.
+---[4]---
+1.2 Dataset Justification
+---[5]---
+Data collected by wrist-worn actigraphy devices provide very valuable evidence about individuals’ circadian rhythms. The OBF-Psychiatric, OBF-Psychiatric, a motor activity dataset of patients diagnosed with major depression, schizophrenia, and ADHD | Zenodo dataset contains 1565 days of motor activity data with about 3 million data rows of high-quality wrist actigraphy data from 162 individuals who are diagnosed with mental health conditions. The dataset is available on Zenodo website and can be also found on Kaggle. Psychiatric Motor Activity Dataset Our consideration in this manner is 22 people diagnosed as Schizophrenia with 535,028 minutes of data rows and 32 people who are healthy, meaning diagnosed with no mental conditions with 1,019,990 minutes of data rows. 
+---[6]---
+ The considered data set is class imbalanced with nearly 14% as well as reflecting real-world complexity containing missing values, invalid minutes and features are a mix of both numerical and categorical values. Hence this data set can be used as a problem solver for identified challenges.
+---[7]---
+1.3 Stakeholder Analysis
+---[8]---
+Patients are the strait forward users who get involved and get benefits from this. Since patients are the most impacted party from Schizophrenia. This will help to identify patients early, avoiding manual monitoring.
+---[9]---
+Psychiatrists and clinicians gain advantages for subjective assessments identifying illnesses are very helpful for them as well as patients.  
+---[10]---
+Mental health service providers and hospitals could reduce costs and follow effective monitoring methods from these studies.
+---[11]---
+The studies can be beneficial for researchers they can use data for future studies.
+---[12]---
+Mental disorder identification models can be embedded into consumer and clinical products giving an opportunity for heal technologies and wearable companies.
+---[13]---
+1.4 Data Science problem Statement
+---[14]---
+Since labelled data are used in this activity as in Schizophrenic vs Controle the training process can be identified as supervised learning task. The goal is to train a model that can identify given persons’ activity rhythms belong to a Schizophrenic patient or a non-schizophrenic. Hence this is a binary classification model.
+---[15]---
+1.5 Success Criteria
+---[16]---
+Since the dataset is consists with imbalanced classes measuring overall accuracy will not be enough. Therefor along with accuracy, balanced accuracy, F1-score and ROC-AUC measurements are recommended.
+---[17]---
+Task 2
+---[18]---
+2.1 Tools and Technologies
+---[19]---
+Python 3.11 was used to implement the pipeline with the pandas, NumPy and scikit-learn libraries. For the data visualization Matplotlib and Seaborn was used. Pandas is both adequate and simpler while scikit-learn offers unified API, built-in grouped cross-validation and composable preprocessing via Pipeline and Columntransformer. Consistency and leakage-free transformation between training and testing folds will be ensured by scikit-learn. Distributed frameworks such as Apache Spark was unnecessary since the full dataset can be comfortably fits in a single machine’s memory.
+---[20]---
+2.2 Data Cleaning Strategy
+---[21]---
+The original dataset was contained with number of CSV files for each person with three columns: timestamp, date and the number of activities done in a minute. 
+---[22]---
+At first all records belong to Schizophrenia patients and healthy persons were concatenated into a single table of 1,555,018 records. After merging all files, with only existing three columns it is impossible to identify the owner of the data row. Hence, two additional columns were created from csv files metadata to store the person and the health condition. Since the condition is a categorical variable, it was labelled, Schizophrenia patients as 1 and healthy persons as 0.
+---[23]---
+Any rows with duplicates in person and timestamp columns were dropped as well as missing timestamp or activity columns, since there was no point of following an imputation method at this scenario. Rows with activity less than 0 were also dropped since negative values are not applicable as an activity count. Extremely high activity counts were kept untouched since they are genuine behavioural phenomena in this domain. 360 rows (0.02%) were removed, leaving 1,554,658 clean minute records.
+---[24]---
+The hour_of_day feature was introduced to keep a track of the hour easily and weekday feature was introduced to track the day of the week. They can be identified as another two categorical variables. To prevent linear model treating them as ordered numbers, the chosen encoding method was one-hot encoding. One-hot Encoding is the best suitable method in this manner, since there are no large number of values in one variable. StandardScaler was used to standardised numerical features which holds values on very different scales. 
+---[25]---
+The class imbalance was addressed at the model level.
+---[26]---
+2.3 Feature Engineering
+---[27]---
+Using only minute by minute data can be difficult to make meaningful decisions. Hence it is decided to use feature engineering methods to improve the dataset in a manner of getting impactable outcomes. 
+---[28]---
+To create meaningful features, statistics for each person-hour was calculated. Mean, standard deviation, minimum, maximum, median, quartiles, percentage of zero-activity minutes can be used to train the model to get predictions for hourly calculated values. Hours with more than 10 removed minutes are ignored to avoid aggregating over incomplete hours. Count column contains the number of minutes recorded withing that hour. 25,890 hourly records were yielded.
+---[29]---
+To get each person-day records considering only days with more than 5 hours of worth data, these steps were followed.
+---[30]---
+5 continues hours of lowest activity and 10 continues hours of highest activity was gained. Mean values of them was saved as l5 and m10. Then uses them to calculate the sharpness of the boundary between active daytime hours and resting night-time hours of a person’s daily activity. It was stored as ra as in Relative Amplitude (ra = (m10 – l5)/ (m10 + l5)). Dividing by sum normalizes values between to 0 to 1. 
+---[31]---
+A whole day was split into daytime vs nighttime calculating the mean activity of that period.
+---[32]---
+Counting the longest hour streak of zero movement can make a very valuable measurement.
+---[33]---
+Implementing these features for each person produced 1,129 person-day rows. 
+---[34]---
+Personal level circadian stability metrics were computed across the entire period, producing 54 summary rows for each person.
+---[35]---
+Interdaily Stability (is) a measurement which shows how a person follows the same exact rooting every day while Intradaily Variablity (iv) represents how someone frequently switch between resting and moving throughout the day. The calculations were done based on the standard non-parametric actigraphy framework. Nonparametric methods in actigraphy: An update - ScienceDirect
+---[36]---
+Enriched modelling dataset was created merging daily and person wise data into the hourly table creating rows with 25,890 and 23 columns leading each hourly record carry both its immediate context and its subject’s underlying rhythms. This Feature engineering process resulted the model to drastically improve its accuracy especially m10, night_mean, iv and is. 
+---[37]---
+Final enriched hourly dataset — 25,890 rows × 22 columns
+---[38]---
+Keys / metadata
+---[39]---
+person - Subject ID (e.g. schizophrenia_1, control_7)
+---[40]---
+group - Target: 0 = control, 1 = schizophrenia
+---[41]---
+hour_floor - Timestamp of the hour (e.g. 2013-05-12 14:00)
+---[42]---
+date - Calendar date (join key for day-level features)
+---[43]---
+Hourly activity statistics (computed over that person's minutes in that hour)
+---[44]---
+count - Minutes recorded that hour (50–60; completeness filter ≥50)
+---[45]---
+mean - Average activity count per minute
+---[46]---
+std - Variability of activity within the hour
+---[47]---
+min- Quietest minute
+---[48]---
+max - Most active minute
+---[49]---
+median - Middle activity value
+---[50]---
+q25, q75 - Lower/upper quartiles
+---[51]---
+pct_zero - % of minutes with zero activity (stillness/sleep proxy)
+---[52]---
+Day-level circadian rhythm (same value repeated for every hour of that day)
+---[53]---
+l5 - Mean activity during the 5 least-active consecutive hours
+---[54]---
+m10 - Mean activity during the 10 most-active consecutive hours
+---[55]---
+ra - Relative amplitude = (M10−L5)/(M10+L5); day–night contrast ratio
+---[56]---
+day_mean - Mean activity 07:00–23:00
+---[57]---
+night_mean - Mean activity 23:00–07:00
+---[58]---
+longest_zero_run - Longest streak of consecutive zero-activity minutes (sleep-fragmentation proxy)
+---[59]---
+Person-level rhythm stability (constant for all hours of a subject)
+---[60]---
+Is - Interdaily stability (how regular the rhythm is across days)
+---[61]---
+Iv - Intradaily variability (how fragmented the rhythm is within days)
+---[62]---
+Time context (categorical → one-hot encoded at modelling)
+---[63]---
+hour_of_day – 0 to 23
+---[64]---
+weekday – 0 to 6 (Mon to Sun)
+---[65]---
+Task 3
+---[66]---
+3.1 Key Patterns in Rest–Activity Behaviour
+---[67]---
+Finding relations and patterns within the data that can clearly identify the deference between a schizophrenia patient and a mentally healthy person is the key to unlock a door that leads to the solution for the mentioned problem.  
+---[68]---
+Plotting average physical activity count for an hour of both controlled and Schizophrenic persons against the hour of the day shows that schizophrenia group has low activity rate than the control group, especially during peak daytime which is roughly between 8am to 9pm. The smooth wave shape which drops near zero around midnight to early morning and gradually increases during the daytime confirms the dataset is not random or generated but a valid real biologically meaningful human sleep-wake behaviour.
+---[69]---
+These two violin plots show the comparison of total mean hourly activities (mean) and the percentage of completely still minutes per hour (pct_hour) between the two groups. As in the mean plot, both values are heavily right skewed resulting average value get significantly larger than the median making a large gap between them. This skewness can cause struggles with linear models. 
+---[70]---
+The amount of difference between the two median lines in pct_zero plot proves how zero-movement minutes are a strong discrimination signal between classes and how it can help the model to classify the results.   
+---[71]---
+The mean feature ranges from 0 to 4000 while pct_zero ranges from 0 to 100. To prevent features with different ranges, cause the model to give disproportionate weight to features with numerical magnitude StandardScaler is recommended to normalize numerical variables. Training a tree-based model will also make this issue irrelevant since tree models split data based on ordering thresholds.
+---[72]---
+The means of the groups are how far apart in terms of standard deviation can be defined as Cohen’s d. Following box plots and the Cohen’s d table show how the engineered features will be a massive impact on the model with their highly deference between groups. Especially Interdaily Stability (is), Intradaily Variability (iv) and M10 box plots barely overlap showing massive separation nearly 1 to 1.5 of median deference. With help of these engineered features the model will achieve near-perfect classification performance than relying on raw average movement counts.
+---[73]---
+The scatter plot visually explains why Relative Amplitude (RA) can be misleading if evaluated by itself even though RA is standard in actigraphy literature. The ratio normalization artifact can result mathematically higher scores for RA even though a patient moves less during the day than the healthy person.
+---[74]---
+When both variables drop simultaneously, the ratio behaves counterintuitively:
+---[75]---
+Healthy Control Example: , 
+---[76]---
+Schizophrenia Patient Example: , 
+---[77]---
+Keep RA alongside with other components (m10, l5, night_mean, day_mean) and the stability features (iv, is) give model the full picture, since Random Forest learns from joint patterns, it prevents RA's ratio distortion misleading. 
+---[78]---
+3.2 Outlier Detection
+---[79]---
+Since hours with fewer than 50 minutes of data recorded were removed, the days with lower activity values are genuine numbers and cannot consider as outliers. In the other hand those values labelled as outliers in the schizophrenia box are also acceptable values since periodic episodes of restlessness, pacing, anxiety-driven movement or brief spikes in goal-directed activity. Hence those values are worth keeping in training and testing data.
+---[80]---
+3.3 Correlation and Relationships
+---[81]---
+Mean, median, quartiles and max values are highly positive corelated showing these features are redundant. Passing almost identical information into a linear model can introduce heavy feature redundancy. The model will struggle to isolate the individual effect of each variable.
+---[82]---
+Random Forest models randomly choose feature subsets for every decision tree separating redundant features. Also, every decision tree split one feature variable at a time using threshold cutoffs solving redundant feature issues. Immunity from correlated features and the ability to automatically capture complex non-linear feature interactions suggests that Random Forest is a strong fit for this classification task.
+---[83]---
+3.4 Class Imbalance and Bias
+---[84]---
+Since control group consists more of both records and subjects the dataset is imbalanced at both granularities. This can cause bias in classifier toward the majority class. Apply class weight balance during model training so the model will pay equal attention to both groups. When evaluating the model balanced accuracy must be also calculated alongside accuracy to ensure results are based on equal weight regardless of sample size.
+---[85]---
+A single subject owns many hourly records and they are correlated. When splitting data set, the same persons hourly data splitting into both training and testing dataset can be possible resulting data leakage. Hence GroupKFold method will be used to split data. It will split folds strictly at the subject ID level ensuring every subject is strictly assigned to either the training fold or the validation fold.
+---[86]---
+3.5 Interpretation for Stakeholders and decision-making.
+---[87]---
+According to the findings schizophrenia expressed fragmented and unstable rest-activity rhythms. Hence clinicians can use Actigraphy-derived metrics (is, iv) as continuous, digital biomarkers of disease severity and psychomotor disturbance instead of relying on subjective self-reporting or clinical interviews. Care teams can differentiate between general inactivity and severe circadian disruption monitoring both motor suppression (m10, l5) and rhythm fragmentation (iv). Continues passive monitoring enables clinicians to track treatment response, detect sudden drops in IS or spikes in IV and change any treatment methods or medication dosages. 
+---[88]---
+The ability to achieve high predictive accuracy with only standard consumer-grade low-cost accelerometers capable of capturing sufficient signal for automated screening support rather than spending money and time on expensive, specialized clinical equipment can create a big impact on technology and engineering solutions. 
+---[89]---
+Since Relative Amplitude (RA) can be misleading, engineering pipeline must include absolute magnitude metrics (m10, l5) alongside relative ratios to ensure reliable predictions while following decisions were also made. To mandate tree-based architectures over liner models to overcome the high feature redundancy and follow subject-level GroupKFold to prevent data leakage. 
+---[90]---
+Task 4
+---[91]---
+4.1 Model Selection and Justification
+---[92]---
+Two supervised classifiers, Logistic Regression (LR) and Random Forest (RF) were selected for their individual abilities to perform in deferent kind of scenarios. As the interpretable linear baseline, LR performs well when classes are approximately linearly separable after scaling. It is computationally light and its coefficients are directly examinable giving the ability to understand how features were individually directing the prediction.
+---[93]---
+RF is a combination of decision trees which works non-linearly. It can detect complex patterns like, the different between high activity counts happened at 2:00 pm and 2:00 am since it follows if else rules. Can easily get high performance without the need of massive tuning and performance very well on skewed feature distributions.
+---[94]---
+4.2 Data Splitting Strategy
+---[95]---
+A random row-level split would leak subject-specific data between training and testing sets since hourly records within one subject are highly correlated. Hence hourly evaluation uses 5-fold grouped cross validation (GroupKFold, k = 5) using subject ID as group key. This method ensures that hourly data belong to a one subject will not be divided withing groups. When the predictions are made, the model will face completely new data it was never seen before.
+---[96]---
+In the person-level evaluation Leave-One-Person-Out cross-validation (LOOCV) was used since the number of subjects are small. It works like round-robin test where model is trained on leaving only one subject for the testing data. In each round new subject will be chosen for the test, repeating this 54 times so every single participant gets a turn as the test case.
+---[97]---
+4.3 Model Training
+---[98]---
+Two models trained at two granularities at hourly level and person level. Both models were trained inside scikit-learn Pipelines, hence preprocessing was done only from training fold of each cross-validation split preventing leakage. The Implemented StandardScaler and OneHotEncoder Perprocessing methods were also called inside the Pipelines. class_weight="balanced" attribute was added to both Pipelines to address class imbalance, so the minority schizophrenia class get equal influence during optimization. LR is running up to 3000 optimization iterations and uses L2 regularization to keep the linear baseline stable. The RF consists of 400 decision trees with 5 min_sample_leaf for hourly models and 2 for person-level models preventing trees from growing deeper and cause overfitting. 
+---[99]---
+4.4 Evaluation Metrics
+---[100]---
+Accuracy as the only evaluation criteria is not effective since the class imbalance. Even if the model simply output “Control” as the answer for every single hourly prediction without looking at the data, it would score 65.6% accuracy purely by luck. Therefore, other metrics should be measured for fairly evaluate models. 
+---[101]---
+Balanced Accuracy calculated as (Sensitivity + Specificity) / 2. It gives equal weight to each class regardless of class size. Measures how well the model correctly identifies both Control and Schizophrenic. Guessing control all the time does not give model full accuracy score, dropping it to a true score of 50%. 
+---[102]---
+The measurement combining precision and recall into a single metric, balancing how often model is right when it predicted schizophrenia and out of all schizophrenia positive subjects how many did it catch? The F1 Score.
+---[103]---
+ROC-AUC considered as the primary criterion since it is threshold independent and measures ranking quality. 
+---[104]---
+4.5 Results and Model Comparison
+---[105]---
+Hourly level (25,889 records, GroupKFold):
+---[106]---
+Across all performance metrics Random Forest demonstrate stronger results in hourly predictions. How ever both models exceed the majority baseline presenting high success rates in each metric.
+---[107]---
+ROC curves show how RF outperforms LR across all key threshold regions. The RF climbs rapidly towards true positive rate near 0.8 while LR archives approximately 0.65 at the same threshold conforming RF minimizes false alarms far more effectively than LR making it the preferred architecture for low-noise digital screening pipelines.
+---[108]---
+RF achieves high precision of 0.88 guessing only 1014 of false alarms from 16989 of control hours with the trade-off of ~19% of missing schizophrenia labelled hours. It shows highly false-negative rate at the hourly level. While LR predicted more true positive schizophrenia hours with a recall of ~0.85 with a trade-off of nearly three times as many false alarms as RF.
+---[109]---
+Random Forest’s precision-oriented profile is clinically preferable in a continuous passive monitoring environment since it reduces false alarm possibilities without sacrificing aggregate person-level diagnostic fidelity.
+---[110]---
+Person level (54 subjects, LOOCV, 9-feature set):
+---[111]---
+Logistic regression outperforms Random Forest on balanced accuracy, F1 and AUC, at the subject level reversing the results got in hourly level. RF begin to overfit with only 54 training subjects while the LR model generalises better. Only using nine core features logistic regression remarkably achieves ~91% accuracy on subject-level. Validates that actigraphy-derived circadian descriptors (IS, IV) carry most of the signal.
+---[112]---
+At person level Logistic Regression is preferred as it is more reliable when predicting individuals with LOOCV AUC 0.943. 
+---[113]---
+Task 5
+---[114]---
+5.1 Recommendations
+---[115]---
+Instead of tracking raw activity count from patients, tracking IS, IV, night_mean and m10 directly from a wrist-worn equipment can detect deterioration earlier. According to findings from the Cohen's d analysis these features have 1 to 1.5 d values showing strong connections to the output. It will work as a clinical workflow optimisation in identifying schizophrenia patients helping mental-health services.
+---[116]---
+Recommending a dual-tiered deployment strategy suitable for their operational strengths. For passive real-time monitoring, deploy the Random Forest hourly model running on streaming data as a continuous symptom identifier. It ensures that temporary environmental noises filtered out, to its high precisions score. The person level Logistic regression model will serve well identifying schizophrenic individuals during clinical evaluations. It will allow clinicians to inspect precisely which physiological and circadian metrics contributed to an elevated risk profile before making diagnostics.
+---[117]---
+Nighttime mean activity value shows large effect separation. Hence prioritising night-time activity reduction as an early-warning signal for positive schizophrenia, automated remote monitoring systems can directly identify susceptive behaviours.
+---[118]---
+5.2 Critical Evaluation
+---[119]---
+Effectiveness.
+---[120]---
+Both models successfully reached high accuracy in both granularities. However, since these achievements are acquired from a small sample size of subjects, applying findings in the real world can be somewhat low effective.   
+---[121]---
+Feasibility.
+---[122]---
+The existing motor senser system already captures the raw activity counts at minute-level. Hence extracting M10, l5, is and iv metrics do not require any custom hardware engineering. Furthermore, the data processing and modelling stack relies entirely on open-source light weight python libraries, making mentioned recommendations are highly feasible.
+---[123]---
+Integrating the model out put into the Electronic Health Record (EHR) systems can be challenging depending on the existing systems and management. Meanwhile clinician adaptation to the non-parametric circadian metrics and to the new system updates can take some time and effort. 
+---[124]---
+Risks and trade-offs.
+---[125]---
+Clinical safety:
+---[126]---
+Models can’t directly observe patients’ mental health condition. They evaluate behavioural telemetry patterns using sensers and accelerometers. Completely relying on automated process can be cause clinical risks of having false positives alarms and false negative results. Always professional supervision is recommended.
+---[127]---
+Bias/generalisability:
+---[128]---
+The study was dependent on a small group of individuals which can lead models to not generalize across broader demographics, age groups or varying lifestyle baseline. Hence, Independent multi-site cohort validation is mandatory prior to clinical deployment.
+---[129]---
+Privacy:
+---[130]---
+Continuously tracking person’s activity data, collects vast amount of sensitive data about the person. It can be intrusive and can be highly dangerous if get into unauthorised parties. The system must be highly secured and protected from data breaches adhering health-data protection regulations. 
+---[131]---
+Trade-off:
+---[132]---
+Random Forest model reduces clinical alarm fatigue at the cost of higher false-negative rate. However, finalising the operating threshold adjusted between to capturing subtle deterioration and eliminate routing false alerts is a clinical governance decision rather than arbitrary model defaults.
+---[133]---
+Future decision-making.
+---[134]---
+The proposed models should be further expanding on larger amount of subjects’ data that belongs to various demographic, regional, age and seasonal behaviours. This allows the model to validate current feature-engineering and classification pipeline optimizing AUC metrics, operating thresholds, high diagnostic stability and stabilizing population boundaries.
+---[135]---
+The models can be expanded from single condition binary classifier which only identifies schizophrenia, into a comprehensive psychiatric digital-biomarker platform which can identify other mental disorders. The process can be easily start with the existing data belongs to MDD and ADHD patents from the dataset. 
